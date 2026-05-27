@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Luminous Symbols</title>
+
+        <!-- Fonts for UI and Icon Grid Preview -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="index.css">
+
+        <style>
+                :root {
+                        --primary: #4F46E5;
+                        --primary-hover: #4338CA;
+                        --primary-light: #EEF2FF;
+                        --surface: #ffffff;
+                        --surface-glass: rgba(255, 255, 255, 0.7);
+                        --surface-border: rgba(255, 255, 255, 0.4);
+                        --border: #E5E7EB;
+                        --text-main: #111827;
+                        --text-muted: #6B7280;
+                        --bg-color: #F9FAFB;
+                        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+                        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+                        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                        --shadow-glow: 0 0 40px -10px rgba(79, 70, 229, 0.3);
+                        --radius-lg: 24px;
+                        --radius-md: 16px;
+                        --radius-sm: 8px;
+                }
+
+                * {
+                        box-sizing: border-box;
+                        margin: 0;
+                        padding: 0;
+                }
+
+                body {
+                        font-family: 'Inter', sans-serif;
+                        background-color: var(--bg-color);
+                        color: var(--text-main);
+                        min-height: 100vh;
+                        /* Premium animated mesh-like background */
+                        background-image:
+                                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+                        background-size: cover;
+                        background-attachment: fixed;
+                        position: relative;
+                }
+
+                /* Overlay to lighten the dark mesh gradients for a soft pastel look */
+                body::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        background: rgba(249, 250, 251, 0.95);
+                        backdrop-filter: blur(100px);
+                        z-index: -1;
+                }
+
+                .container {
+                        max-width: 1600px;
+                        margin: 0 auto;
+                        padding: 32px 24px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 24px;
+                }
+
+                /* --- Typography --- */
+                h1 {
+                        font-size: 2.5rem;
+                        font-weight: 700;
+                        letter-spacing: -0.03em;
+                        color: var(--text-main);
+                }
+
+                p.subtitle {
+                        font-size: 1.1rem;
+                        color: var(--text-muted);
+                        max-width: 600px;
+                        margin-top: 8px;
+                }
+
+                /* --- Layout --- */
+                .dashboard {
+                        display: grid;
+                        grid-template-columns: 380px 1fr 340px;
+                        gap: 24px;
+                        align-items: start;
+                }
+
+                .panel {
+                        background: var(--surface-glass);
+                        backdrop-filter: blur(16px);
+                        -webkit-backdrop-filter: blur(16px);
+                        border: 1px solid var(--surface-border);
+                        border-radius: var(--radius-lg);
+                        padding: 24px;
+                        box-shadow: var(--shadow-md);
+                        display: flex;
+                        flex-direction: column;
+                        gap: 20px;
+                }
+
+                .panel-header {
+                        font-size: 1.25rem;
+                        font-weight: 600;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        border-bottom: 1px solid var(--border);
+                        padding-bottom: 16px;
+                }
+
+                /* --- Form Controls --- */
+                .field-group {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                }
+
+                label {
+                        font-size: 0.875rem;
+                        font-weight: 500;
+                        color: var(--text-muted);
+                        display: flex;
+                        justify-content: space-between;
+                }
+
+                .val-badge {
+                        background: var(--primary-light);
+                        color: var(--primary);
+                        padding: 2px 8px;
+                        border-radius: 12px;
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                }
+
+                input[type="text"],
+                input[type="number"],
+                select {
+                        width: 100%;
+                        padding: 12px 16px;
+                        border-radius: var(--radius-sm);
+                        border: 1px solid var(--border);
+                        background: var(--surface);
+                        font-size: 1rem;
+                        font-family: inherit;
+                        color: var(--text-main);
+                        transition: all 0.2s;
+                }
+
+                input:focus,
+                select:focus {
+                        outline: none;
+                        border-color: var(--primary);
+                        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+                }
+
+                /* Custom Range Sliders */
+                input[type="range"] {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        width: 100%;
+                        height: 6px;
+                        background: #E0E7FF;
+                        border-radius: 8px;
+                        outline: none;
+                        margin-top: 8px;
+                        margin-bottom: 8px;
+                }
+
+                input[type="range"]::-webkit-slider-thumb {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        background: var(--primary);
+                        cursor: pointer;
+                        border: 3px solid #fff;
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                        transition: transform 0.1s;
+                }
+
+                input[type="range"]::-webkit-slider-thumb:hover {
+                        transform: scale(1.1);
+                }
+
+                .grid-2 {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 16px;
+                }
+
+                /* --- Buttons --- */
+                .btn {
+                        padding: 12px 20px;
+                        border-radius: var(--radius-sm);
+                        font-weight: 600;
+                        font-size: 0.95rem;
+                        cursor: pointer;
+                        border: none;
+                        transition: all 0.2s;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                }
+
+                .btn-primary {
+                        background: var(--primary);
+                        color: white;
+                        box-shadow: var(--shadow-sm);
+                }
+
+                .btn-primary:hover {
+                        background: var(--primary-hover);
+                        box-shadow: var(--shadow-md);
+                        transform: translateY(-1px);
+                }
+
+                .btn-secondary {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        color: var(--text-main);
+                }
+
+                .btn-secondary:hover {
+                        background: var(--bg-color);
+                        border-color: #D1D5DB;
+                }
+
+                .action-row {
+                        display: flex;
+                        gap: 12px;
+                        margin-top: 12px;
+                }
+
+                .action-row .btn {
+                        flex: 1;
+                }
+
+                /* --- Preview Area --- */
+                .preview-container {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 24px;
+                }
+
+                .preview-card {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        border-radius: var(--radius-lg);
+                        padding: 32px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        min-height: 380px;
+                        position: relative;
+                        box-shadow: var(--shadow-sm);
+                        overflow: hidden;
+                }
+
+                .preview-card.live-view {
+                        box-shadow: var(--shadow-glow);
+                        border-color: rgba(79, 70, 229, 0.3);
+                }
+
+                /* Checkered pattern for transparent SVGs */
+                .preview-bg {
+                        position: absolute;
+                        inset: 0;
+                        opacity: 0.4;
+                        z-index: 0;
+                        background-image:
+                                linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+                                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+                                linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+                                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+                        background-size: 20px 20px;
+                        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+                }
+
+                .preview-img {
+                        position: relative;
+                        z-index: 1;
+                        max-width: 80%;
+                        height: auto;
+                        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+                        transition: all 0.3s ease;
+                }
+
+                .preview-tag {
+                        position: absolute;
+                        top: 16px;
+                        left: 16px;
+                        background: rgba(255, 255, 255, 0.9);
+                        padding: 6px 12px;
+                        border-radius: 20px;
+                        font-size: 0.75rem;
+                        font-weight: 700;
+                        color: var(--text-muted);
+                        border: 1px solid var(--border);
+                        z-index: 2;
+                        backdrop-filter: blur(4px);
+                }
+
+                .live-view .preview-tag {
+                        color: var(--primary);
+                        border-color: var(--primary-light);
+                }
+
+                .url-output {
+                        background: #111827;
+                        color: #A5B4FC;
+                        padding: 16px;
+                        border-radius: var(--radius-sm);
+                        font-family: ui-monospace, monospace;
+                        font-size: 0.85rem;
+                        line-height: 1.5;
+                        word-break: break-all;
+                        border: 1px solid #374151;
+                }
+
+                /* --- Icon Library Panel --- */
+                .icon-library-panel {
+                        height: calc(100vh - 150px);
+                        position: sticky;
+                        top: 24px;
+                        overflow: hidden;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+                }
+
+                /* --- Icon Search Styling --- */
+                .icon-library-header {
+                        position: relative;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        overflow: hidden;
+                        height: 48px;
+                }
+
+                .library-title {
+                        transition: opacity 0.2s ease, transform 0.2s ease;
+                }
+
+                .icon-library-header.search-active .library-title {
+                        opacity: 0;
+                        transform: translateX(-10px);
+                }
+
+                .search-container {
+                        position: absolute;
+                        right: 48px;
+                        left: 0;
+                        display: flex;
+                        align-items: center;
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        border-radius: 99px;
+                        padding: 2px 8px 2px 12px;
+                        opacity: 0;
+                        transform: scale(0.95) translateX(10px);
+                        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        pointer-events: none;
+                        height: 36px;
+                        box-shadow: var(--shadow-sm);
+                        z-index: 2;
+                        gap: 8px;
+                }
+
+                .search-container.active {
+                        opacity: 1;
+                        transform: scale(1) translateX(0);
+                        pointer-events: auto;
+                }
+
+                .search-indicator-icon {
+                        color: var(--text-muted);
+                        font-size: 0.95rem;
+                        line-height: 1;
+                }
+
+                .search-input {
+                        border: none !important;
+                        background: transparent !important;
+                        padding: 6px 0 !important;
+                        font-size: 0.85rem !important;
+                        outline: none !important;
+                        width: 100% !important;
+                        color: var(--text-main) !important;
+                        height: auto !important;
+                        box-shadow: none !important;
+                }
+
+                .search-toggle-btn {
+                        background: transparent;
+                        border: none;
+                        color: var(--text-muted);
+                        cursor: pointer;
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.2s;
+                        z-index: 3;
+                }
+
+                .search-toggle-btn:hover {
+                        color: var(--primary);
+                        background: var(--primary-light);
+                }
+
+                .search-clear-btn {
+                        background: transparent;
+                        border: none;
+                        color: var(--text-muted);
+                        cursor: pointer;
+                        padding: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 50%;
+                        transition: all 0.2s;
+                }
+
+                .search-clear-btn:hover {
+                        color: #EF4444;
+                        background: #FEE2E2;
+                }
+
+                /* --- Scanner Effect --- */
+                .grid-wrapper {
+                        position: relative;
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        min-height: 0;
+                }
+
+                .scan-line {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 3px;
+                        background: linear-gradient(to right, transparent, var(--primary), transparent);
+                        box-shadow: 0 0 8px var(--primary), 0 0 15px var(--primary);
+                        z-index: 10;
+                        opacity: 0;
+                        pointer-events: none;
+                }
+
+                .scanning .scan-line {
+                        animation: scanMove 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+                }
+
+                @keyframes scanMove {
+                        0% {
+                                top: 0%;
+                                opacity: 1;
+                        }
+
+                        85% {
+                                opacity: 1;
+                        }
+
+                        100% {
+                                top: 100%;
+                                opacity: 0;
+                        }
+                }
+
+                .scanning #iconGrid {
+                        animation: scanGlitch 0.5s ease-in-out;
+                }
+
+                @keyframes scanGlitch {
+                        0% {
+                                filter: blur(0px);
+                                opacity: 1;
+                        }
+
+                        30% {
+                                filter: blur(1.5px) saturate(1.5);
+                                opacity: 0.8;
+                        }
+
+                        60% {
+                                filter: blur(0.5px) contrast(1.1);
+                                opacity: 0.95;
+                        }
+
+                        100% {
+                                filter: blur(0px);
+                                opacity: 1;
+                        }
+                }
+
+                /* --- Grid Stagger Animation on items --- */
+                .icon-btn.filtered-in {
+                        animation: springIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+                        opacity: 0;
+                }
+
+                @keyframes springIn {
+                        0% {
+                                transform: scale(0.7) translateY(12px);
+                                opacity: 0;
+                        }
+
+                        100% {
+                                transform: scale(1) translateY(0);
+                                opacity: 1;
+                        }
+                }
+
+                .icon-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                        align-content: start;
+                        gap: 12px;
+                        overflow-y: auto;
+                        padding-right: 8px;
+                        margin-right: -8px;
+                        height: 100%;
+                }
+
+                /* Custom Scrollbar for Grid */
+                .icon-grid::-webkit-scrollbar {
+                        width: 6px;
+                }
+
+                .icon-grid::-webkit-scrollbar-track {
+                        background: transparent;
+                }
+
+                .icon-grid::-webkit-scrollbar-thumb {
+                        background: #CBD5E1;
+                        border-radius: 10px;
+                }
+
+                .icon-btn {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        border-radius: var(--radius-sm);
+                        padding: 12px 8px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 6px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: var(--text-muted);
+                }
+
+                .icon-btn:hover {
+                        border-color: var(--primary);
+                        color: var(--primary);
+                        transform: translateY(-2px);
+                        box-shadow: var(--shadow-sm);
+                }
+
+                .icon-btn.active {
+                        background: var(--primary);
+                        border-color: var(--primary);
+                        color: white;
+                        box-shadow: var(--shadow-md);
+                }
+
+                .grid-icon-img {
+                        width: 28px;
+                        height: 28px;
+                        object-fit: contain;
+                        transition: filter 0.2s;
+                }
+
+                .icon-btn.active .grid-icon-img {
+                        filter: invert(1) brightness(2);
+                        /* Makes the black SVG white when active */
+                }
+
+                .icon-btn .icon-name {
+                        font-size: 0.65rem;
+                        font-weight: 500;
+                        text-align: center;
+                        width: 100%;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                }
+
+                /* Status indicator */
+                .status-toast {
+                        position: fixed;
+                        bottom: 24px;
+                        left: 50%;
+                        transform: translateX(-50%) translateY(100px);
+                        background: #111827;
+                        color: white;
+                        padding: 12px 24px;
+                        border-radius: 99px;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        opacity: 0;
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                        z-index: 1000;
+                        box-shadow: var(--shadow-lg);
+                }
+
+                .status-toast.show {
+                        transform: translateX(-50%) translateY(0);
+                        opacity: 1;
+                }
+
+                .status-toast.error {
+                        background: #DC2626;
+                }
+
+                @media (max-width: 1200px) {
+                        .dashboard {
+                                grid-template-columns: 350px 1fr;
+                        }
+
+                        .icon-library-panel {
+                                grid-column: 1 / -1;
+                                height: 400px;
+                                position: static;
+                        }
+                }
+
+                @media (max-width: 768px) {
+                        .dashboard {
+                                grid-template-columns: 1fr;
+                        }
+
+                        .grid-2 {
+                                grid-template-columns: 1fr;
+                        }
+                }
+
+                /* --- Implementation Guide Panel --- */
+                .guide-tabs {
+                        display: inline-flex;
+                        background: rgba(0, 0, 0, 0.04);
+                        padding: 4px;
+                        border-radius: 99px;
+                        gap: 4px;
+                        margin-bottom: 20px;
+                        align-self: flex-start;
+                        border: 1px solid rgba(0, 0, 0, 0.02);
+                }
+
+                .guide-tab {
+                        background: transparent;
+                        border: none;
+                        padding: 8px 16px;
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        color: var(--text-muted);
+                        cursor: pointer;
+                        border-radius: 99px;
+                        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                .guide-tab:hover {
+                        color: var(--text-main);
+                }
+
+                .guide-tab.active {
+                        color: var(--primary);
+                        background: var(--surface);
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+                }
+
+                .guide-content p {
+                        font-size: 0.9rem;
+                        line-height: 1.5;
+                        color: var(--text-muted);
+                        margin-bottom: 12px;
+                }
+
+                .guide-content code {
+                        font-family: ui-monospace, monospace;
+                        background: rgba(0, 0, 0, 0.05);
+                        color: var(--primary);
+                        padding: 2px 6px;
+                        border-radius: 4px;
+                        font-size: 0.85rem;
+                }
+
+                /* --- Code Editor styling --- */
+                .code-editor {
+                        display: flex;
+                        flex-direction: column;
+                        background: #0B0F19;
+                        border-radius: var(--radius-md);
+                        border: 1px solid #1E293B;
+                        overflow: hidden;
+                        margin-top: 12px;
+                        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+                }
+
+                .editor-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 10px 16px;
+                        background: #111827;
+                        border-bottom: 1px solid #1E293B;
+                        position: relative;
+                }
+
+                .window-controls {
+                        display: flex;
+                        gap: 6px;
+                        z-index: 1;
+                }
+
+                .window-controls .dot {
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        display: inline-block;
+                }
+
+                .dot-close {
+                        background: #EF4444;
+                }
+
+                .dot-minimize {
+                        background: #F59E0B;
+                }
+
+                .dot-expand {
+                        background: #10B981;
+                }
+
+                .file-name {
+                        font-family: 'Inter', sans-serif;
+                        font-size: 0.75rem;
+                        font-weight: 500;
+                        color: #64748B;
+                        position: absolute;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        pointer-events: none;
+                }
+
+                .copy-code-btn {
+                        background: rgba(255, 255, 255, 0.05);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        color: #94A3B8;
+                        padding: 4px 8px;
+                        font-size: 0.75rem;
+                        font-weight: 500;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        transition: all 0.2s;
+                        z-index: 1;
+                }
+
+                .copy-code-btn:hover {
+                        background: rgba(255, 255, 255, 0.1);
+                        color: white;
+                        border-color: rgba(255, 255, 255, 0.2);
+                }
+
+                .copy-code-btn .btn-icon {
+                        font-size: 0.85rem;
+                        line-height: 1;
+                }
+
+                .code-container {
+                        padding: 16px;
+                        max-height: 300px;
+                        overflow-y: auto;
+                        margin: 0;
+                        background: transparent;
+                        border: none;
+                }
+
+                .code-container pre {
+                        margin: 0;
+                        font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+                        font-size: 0.825rem;
+                        color: #E2E8F0;
+                        line-height: 1.5;
+                        white-space: pre;
+                        word-wrap: normal;
+                }
+
+                /* Custom code scrollbar */
+                .code-container::-webkit-scrollbar {
+                        width: 6px;
+                        height: 6px;
+                }
+
+                .code-container::-webkit-scrollbar-track {
+                        background: transparent;
+                }
+
+                .code-container::-webkit-scrollbar-thumb {
+                        background: #334155;
+                        border-radius: 10px;
+                }
+
+                .code-container::-webkit-scrollbar-thumb:hover {
+                        background: #475569;
+                }
+
+                /* --- CSS & HTML Syntax Highlighting --- */
+                .token.comment {
+                        color: #64748B;
+                        font-style: italic;
+                }
+
+                .token.keyword {
+                        color: #F472B6;
+                        font-weight: bold;
+                }
+
+                .token.property {
+                        color: #38BDF8;
+                }
+
+                .token.string {
+                        color: #34D399;
+                }
+
+                .token.function {
+                        color: #C084FC;
+                }
+
+                .token.selector {
+                        color: #FBBF24;
+                        font-weight: 500;
+                }
+
+                .token.number {
+                        color: #FB7185;
+                }
+
+                .token.tag {
+                        color: #F472B6;
+                }
+
+                .token.attr-name {
+                        color: #FBBF24;
+                }
+
+                .token.attr-value {
+                        color: #34D399;
+                }
+
+                .preview-subtag {
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                        color: var(--text-muted);
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        margin-bottom: 8px;
+                }
+
+                @media (max-width: 640px) {
+                        .preview-card.live-view {
+                                flex-direction: column !important;
+                                gap: 24px !important;
+                        }
+
+                        .preview-card.live-view>div[style*="width: 1px"] {
+                                width: 100% !important;
+                                height: 1px !important;
+                                display: none;
+                        }
+                }
+        </style>
+</head>
+
+<body>
+
+        <div class="container">
+                <div class="dashboard">
+                        <!-- LEFT: CONTROLS -->
+                        <div class="panel">
+                                <div class="panel-header">
+                                        Configuration
+                                </div>
+
+                                <div class="field-group">
+                                        <label>Font Family</label>
+                                        <input type="text" id="family" value="Luminous Symbols" readonly />
+                                </div>
+
+                                <div class="field-group">
+                                        <label>Selected Icon</label>
+                                        <input type="text" id="icon" value="favorite" placeholder="e.g., favorite" />
+                                </div>
+                                <div class="field-group">
+                                        <label>Render Size (px)</label>
+                                        <input type="number" id="renderSize" value="24" min="16" max="512" />
+                                </div>
+
+                                <div class="field-group">
+                                        <label>
+                                                Weight (wght)
+                                                <span class="val-badge" id="wghtValue">400</span>
+                                        </label>
+                                        <input type="range" id="wght" min="100" max="700" value="400" step="100" />
+                                </div>
+
+                                <div class="field-group">
+                                        <label>
+                                                Optical Size (opsz)
+                                                <span class="val-badge" id="opszValue">48</span>
+                                        </label>
+                                        <input type="range" id="opsz" min="5" max="48" value="48" step="1" />
+                                </div>
+
+                                <div class="action-row">
+                                        <button class="btn btn-secondary" onclick="copyUrl()">
+                                                Copy URL
+                                        </button>
+                                        <button class="btn btn-primary" onclick="openNewTab()">
+                                                Open SVG
+                                        </button>
+                                </div>
+                        </div>
+
+                        <!-- MIDDLE: PREVIEWS -->
+                        <div class="preview-container">
+                                <div class="preview-card live-view"
+                                        style="flex-direction: row; gap: 40px; justify-content: space-evenly; flex-wrap: wrap;">
+                                        <div class="preview-bg"></div>
+                                        <div class="preview-tag">Live Variation</div>
+
+                                        <!-- SVG Side -->
+                                        <div
+                                                style="display: flex; flex-direction: column; align-items: center; z-index: 1;">
+                                                <div class="preview-subtag">SVG Preview</div>
+                                                <img class="preview-img" id="previewImage" alt="Live SVG Preview"
+                                                        style="height: 128px; width: auto; max-width: 128px;" />
+                                        </div>
+
+                                        <!-- Divider -->
+                                        <div style="width: 1px; background: var(--border); height: 128px; z-index: 1;">
+                                        </div>
+
+                                        <!-- Font Side -->
+                                        <div
+                                                style="display: flex; flex-direction: column; align-items: center; z-index: 1;">
+                                                <div class="preview-subtag">Local Font Preview</div>
+                                                <div
+                                                        style="height: 128px; display: flex; align-items: center; justify-content: center;">
+                                                        <span class="luminous-symbols" id="localFontPreview"
+                                                                style="font-size: 128px; line-height: 1;">home</span>
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <div class="panel" style="padding: 16px;">
+                                        <div class="url-output" id="urlBox"></div>
+                                </div>
+
+                                <!-- Font Implementation Guide -->
+                                <div class="panel">
+                                        <div class="panel-header" style="font-size: 1.15rem; gap: 6px;">
+                                                <span class="luminous-symbols"
+                                                        style="font-size: 1.35rem; line-height: 1;">menu_book</span>
+                                                Font Integration Guide
+                                        </div>
+                                        <div class="guide-tabs">
+                                                <button class="guide-tab active"
+                                                        onclick="switchGuideTab('css-setup')">CSS Setup</button>
+                                                <button class="guide-tab" onclick="switchGuideTab('html-usage')">HTML
+                                                        Usage</button>
+                                                <button class="guide-tab"
+                                                        onclick="switchGuideTab('variable-styling')">Variable
+                                                        Settings</button>
+                                        </div>
+
+                                        <!-- CSS SETUP GUIDE -->
+                                        <div class="guide-content" id="guide-css-setup">
+                                                <p>1. Copy the font file <code>fonts/Luminous_Symbols.woff2</code> into
+                                                        your project.</p>
+                                                <p>2. Add the following to your CSS stylesheet:</p>
+
+                                                <div class="code-editor">
+                                                        <div class="editor-header">
+                                                                <div class="window-controls">
+                                                                        <span class="dot dot-close"></span>
+                                                                        <span class="dot dot-minimize"></span>
+                                                                        <span class="dot dot-expand"></span>
+                                                                </div>
+                                                                <span class="file-name">index.css</span>
+                                                                <button class="copy-code-btn"
+                                                                        onclick="copyCodeText(this)">
+                                                                        <span
+                                                                                class="luminous-symbols btn-icon">content_copy</span>
+                                                                        Copy
+                                                                </button>
+                                                        </div>
+                                                        <div class="code-container">
+                                                                <pre><code class="language-css"><span class="token comment">/* Declare the Luminous Symbols variable font */</span>
+<span class="token keyword">@font-face</span> {
+    <span class="token property">font-family</span>: <span class="token string">'Luminous Symbols'</span>;
+    <span class="token property">font-style</span>: normal;
+    <span class="token property">font-weight</span>: <span class="token number">100 700</span>;
+    <span class="token property">font-display</span>: block;
+    <span class="token property">src</span>: <span class="token function">url</span>(<span class="token string">"fonts/Luminous_Symbols.woff2"</span>) <span class="token function">format</span>(<span class="token string">'woff2'</span>);
+}
+
+<span class="token comment">/* Base utility class for icons */</span>
+<span class="token selector">.luminous-symbols</span> {
+    <span class="token property">font-family</span>: <span class="token string">'Luminous Symbols'</span>;
+    <span class="token property">font-weight</span>: normal;
+    <span class="token property">font-style</span>: normal;
+    <span class="token property">font-size</span>: <span class="token number">24px</span>;
+    <span class="token property">line-height</span>: <span class="token number">1</span>;
+    <span class="token property">letter-spacing</span>: normal;
+    <span class="token property">text-transform</span>: none;
+    <span class="token property">display</span>: inline-block;
+    <span class="token property">white-space</span>: nowrap;
+    <span class="token property">word-wrap</span>: normal;
+    <span class="token property">direction</span>: ltr;
+    <span class="token property">-webkit-font-smoothing</span>: antialiased;
+}</code></pre>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <!-- HTML USAGE GUIDE -->
+                                        <div class="guide-content" id="guide-html-usage" style="display: none;">
+                                                <p>Use any text container (e.g. <code>&lt;span&gt;</code>) with the
+                                                        class <code>.luminous-symbols</code> and write the icon name as
+                                                        the text content:</p>
+
+                                                <div class="code-editor">
+                                                        <div class="editor-header">
+                                                                <div class="window-controls">
+                                                                        <span class="dot dot-close"></span>
+                                                                        <span class="dot dot-minimize"></span>
+                                                                        <span class="dot dot-expand"></span>
+                                                                </div>
+                                                                <span class="file-name">index.html</span>
+                                                                <button class="copy-code-btn"
+                                                                        onclick="copyCodeText(this)">
+                                                                        <span
+                                                                                class="luminous-symbols btn-icon">content_copy</span>
+                                                                        Copy
+                                                                </button>
+                                                        </div>
+                                                        <div class="code-container">
+                                                                <pre><code class="language-html"><span class="token comment">&lt;!-- Example icon usages --&gt;</span>
+<span class="token tag">&lt;span</span> <span class="token attr-name">class</span>=<span class="token attr-value">"luminous-symbols"</span><span class="token tag">&gt;</span>search<span class="token tag">&lt;/span&gt;</span>
+<span class="token tag">&lt;span</span> <span class="token attr-name">class</span>=<span class="token attr-value">"luminous-symbols"</span><span class="token tag">&gt;</span>favorite<span class="token tag">&lt;/span&gt;</span></code></pre>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <!-- VARIABLE STYLING GUIDE -->
+                                        <div class="guide-content" id="guide-variable-styling" style="display: none;">
+                                                <p>Configure font axes dynamically using CSS
+                                                        <code>font-variation-settings</code>:
+                                                </p>
+
+                                                <div class="code-editor">
+                                                        <div class="editor-header">
+                                                                <div class="window-controls">
+                                                                        <span class="dot dot-close"></span>
+                                                                        <span class="dot dot-minimize"></span>
+                                                                        <span class="dot dot-expand"></span>
+                                                                </div>
+                                                                <span class="file-name">custom.css</span>
+                                                                <button class="copy-code-btn"
+                                                                        onclick="copyCodeText(this)">
+                                                                        <span
+                                                                                class="luminous-symbols btn-icon">content_copy</span>
+                                                                        Copy
+                                                                </button>
+                                                        </div>
+                                                        <div class="code-container">
+                                                                <pre><code class="language-css"><span class="token selector">.custom-icon</span> {
+    <span class="token property">font-family</span>: <span class="token string">'Luminous Symbols'</span>;
+    <span class="token property">font-variation-settings</span>: <span class="token string">'wght'</span> <span class="token number">320</span>, <span class="token string">'opsz'</span> <span class="token number">20</span>, <span class="token string">'FILL'</span> <span class="token number">0</span>;
+
+    <span class="token comment">/* Supported Axes:
+       'wght' (100-700): Adjust icon weight / thickness
+       'opsz' (20-48): Optimize for specific render sizes
+       'FILL' (0 or 1): Switch outline / solid state
+    */</span>
+}</code></pre>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+
+                        <!-- RIGHT: ICON LIBRARY -->
+                        <div class="panel icon-library-panel">
+                                <div class="panel-header icon-library-header"
+                                        style="padding-bottom: 12px; margin-bottom: 8px;">
+                                        <span class="library-title">Icon Library</span>
+                                        <div class="search-container" id="searchContainer">
+                                                <span class="luminous-symbols search-indicator-icon">search</span>
+                                                <input type="text" id="iconSearchInput" placeholder="Search icons..."
+                                                        class="search-input" />
+                                                <button class="search-clear-btn" onclick="clearSearchInput(event)">
+                                                        <span class="luminous-symbols">close</span>
+                                                </button>
+                                        </div>
+                                        <button class="search-toggle-btn" id="searchToggleBtn"
+                                                onclick="toggleSearchBox()">
+                                                <span class="luminous-symbols" id="searchToggleIcon">search</span>
+                                        </button>
+                                </div>
+                                <div class="grid-wrapper">
+                                        <div class="scan-line" id="gridScanLine"></div>
+                                        <div class="icon-grid" id="iconGrid">
+                                                <!-- Populated by JS -->
+                                        </div>
+                                </div>
+                        </div>
+
+                </div>
+        </div>
+
+        <div id="toast" class="status-toast">URL Copied!</div>
+
+        <script>
+                // Expanded list of popular Material Symbols
+                const icons = [
+                        "home",
+                        "add_photo_alternate",
+                        "arrow_back_ios_new",
+                        "arrow_circle_down",
+                        "arrow_back_ios",
+                        "account_circle",
+                        "arrow_forward",
+                        "auto_stories",
+                        "aspect_ratio",
+                        "arrow_upward",
+                        "attach_file",
+                        "arrow_split",
+                        "arrow_right",
+                        "assignment",
+                        "arrow_back",
+                        "agent_mode",
+                        "add_circle",
+                        "add_image",
+                        "article",
+                        "add_2",
+                        "add",
+                        "beach_access",
+                        "bug_report",
+                        "book_5",
+                        "brush",
+                        "collapse_content",
+                        "calendar_month",
+                        "chevron_right",
+                        "content_copy",
+                        "chevron_left",
+                        "check_circle",
+                        "code_blocks",
+                        "close_small",
+                        "chat_bubble",
+                        "celebration",
+                        "chat_spark",
+                        "crop_16_9",
+                        "crop_9_16",
+                        "contract",
+                        "code_off",
+                        "circle",
+                        "canvas",
+                        "cancel",
+                        "close",
+                        "check",
+                        "crop",
+                        "copy",
+                        "code",
+                        "chat",
+                        "call",
+                        "drive_spreadsheet",
+                        "do_not_disturb_on",
+                        "deep_research",
+                        "dynamic_view",
+                        "docs_add_on",
+                        "directions",
+                        "delete",
+                        "drive",
+                        "draw",
+                        "docs",
+                        "expand_content",
+                        "edit_rectangle",
+                        "edit_fix_auto",
+                        "expand_more",
+                        "expand_less",
+                        "edit_square",
+                        "event_note",
+                        "extension",
+                        "encrypted",
+                        "explore",
+                        "error",
+                        "edit",
+                        "format_list_bulleted",
+                        "folder_open",
+                        "fitbit_move",
+                        "family_star",
+                        "forward_10",
+                        "fullscreen",
+                        "function",
+                        "features",
+                        "favorite",
+                        "folder",
+                        "flag",
+                        "gemini_chat_temp",
+                        "guided_learning",
+                        "google_labs",
+                        "gemini_live",
+                        "gemini_chat",
+                        "gen_media",
+                        "gem_spark",
+                        "graph_5",
+                        "gesture",
+                        "google",
+                        "group",
+                        "gmail",
+                        "gems",
+                        "hide_image",
+                        "history",
+                        "help",
+                        "image_create",
+                        "insert_text",
+                        "ios_share",
+                        "image",
+                        "info",
+                        "keyboard_arrow_right",
+                        "keyboard_arrow_down",
+                        "keyboard_arrow_up",
+                        "keyboard_hide",
+                        "keyboard_alt",
+                        "keyboard",
+                        "lens_camera",
+                        "live_help",
+                        "library",
+                        "link_2",
+                        "lock",
+                        "movie_filter_auto",
+                        "my_location",
+                        "music_note",
+                        "more_horiz",
+                        "more_vert",
+                        "menu_book",
+                        "mic_off",
+                        "music",
+                        "movie",
+                        "menu",
+                        "maps",
+                        "mic",
+                        "map",
+                        "note_stack_add",
+                        "notebook_lm",
+                        "note_stack",
+                        "notebook",
+                        "notes",
+                        "open_in_new",
+                        "personal_recommendations",
+                        "prompt_suggestion",
+                        "progress_activity",
+                        "psychology_alt",
+                        "potted_plant",
+                        "photo_prints",
+                        "photo_camera",
+                        "person_alert",
+                        "pause_circle",
+                        "privacy_tip",
+                        "play_circle",
+                        "play_arrow",
+                        "pen_spark",
+                        "page_info",
+                        "push_pin",
+                        "podcasts",
+                        "public",
+                        "photos",
+                        "person",
+                        "photo",
+                        "pause",
+                        "plus",
+                        "quiz",
+                        "replay_10",
+                        "refresh",
+                        "repeat",
+                        "rule",
+                        "redo",
+                        "side_nav_collapse",
+                        "side_nav_expand",
+                        "search_activity",
+                        "summarize_auto",
+                        "sports_cricket",
+                        "spark_outline",
+                        "schedule_auto",
+                        "stop_circle",
+                        "speed_0_75",
+                        "speed_1_25",
+                        "short_text",
+                        "send_spark",
+                        "subtitles",
+                        "star_half",
+                        "side_nav",
+                        "settings",
+                        "schedule",
+                        "share_2",
+                        "share_1",
+                        "search",
+                        "spoke",
+                        "spark",
+                        "sync",
+                        "stop",
+                        "star",
+                        "sort",
+                        "send",
+                        "sms",
+                        "travel_explore",
+                        "toggle_off",
+                        "thumb_down",
+                        "today_alt",
+                        "timeline",
+                        "thumb_up",
+                        "trophy",
+                        "today",
+                        "tune",
+                        "tts",
+                        "unfold_less",
+                        "upload",
+                        "unpin",
+                        "undo",
+                        "visual_layout",
+                        "volume_off",
+                        "volume_up",
+                        "videocam",
+                        "web_traffic",
+                        "wifi_off",
+                        "work"
+                ];
+
+                // DOM Elements
+                const familyInput = document.getElementById('family');
+                const iconInput = document.getElementById('icon');
+                const renderSizeInput = document.getElementById('renderSize');
+                const wghtInput = document.getElementById('wght');
+                const opszInput = document.getElementById('opsz');
+
+                const previewImage = document.getElementById('previewImage');
+                const urlBox = document.getElementById('urlBox');
+                const toast = document.getElementById('toast');
+                const iconGrid = document.getElementById('iconGrid');
+
+                const wghtValue = document.getElementById('wghtValue');
+                const opszValue = document.getElementById('opszValue');
+
+                let lastRenderedFamily = '';
+
+                // Initialize UI
+                function init() {
+                        renderIconGrid();
+                        attachListeners();
+                        updatePreview();
+                }
+
+                function renderIconGrid(filterText = "") {
+                        const currentIcon = iconInput.value.trim().toLowerCase();
+                        const family = encodeURIComponent(familyInput.value.trim() || 'Luminous Symbols').replace(/%20/g, '+');
+                        const query = filterText.trim().toLowerCase();
+
+                        // Filter the icons list based on search query
+                        const filteredIcons = icons.filter(icon => icon.toLowerCase().includes(query));
+
+                        iconGrid.innerHTML = filteredIcons.map((icon, index) => {
+                                const encodedIcon = encodeURIComponent(icon);
+                                // Use static defaults for grid thumbnails so they load quickly
+                                const thumbUrl = `https://fonts.gstatic.com/render/v1/${family}/28px/${encodedIcon}.svg?var=wght,opsz@400,48`;
+
+                                // Calculate progressive delay for staggering entry
+                                const delay = index < 40 ? `${index * 0.015}s` : '0s';
+
+                                return `
+        <button class="icon-btn ${icon === currentIcon ? 'active' : ''} filtered-in" onclick="selectIconFromGrid('${icon}')" id="btn-${icon}" style="animation-delay: ${delay};">
+          <img src="${thumbUrl}" alt="${icon}" class="grid-icon-img" loading="lazy" onerror="this.style.opacity='0.1'" />
+          <span class="icon-name">${icon.replace(/_/g, ' ')}</span>
+        </button>
+        `;
+                        }).join('');
+                }
+
+                function updateGridActiveState() {
+                        const currentIcon = iconInput.value.trim().toLowerCase();
+                        document.querySelectorAll('.icon-btn').forEach(btn => {
+                                btn.classList.remove('active');
+                        });
+                        const activeBtn = document.getElementById(`btn-${currentIcon}`);
+                        if (activeBtn) activeBtn.classList.add('active');
+                }
+
+                function selectIconFromGrid(iconName) {
+                        iconInput.value = iconName;
+                        updatePreview();
+                }
+
+                let iconDebounceTimeout;
+
+                let configDebounceTimeout;
+
+                function attachListeners() {
+                        const inputs = [familyInput, renderSizeInput, wghtInput, opszInput];
+                        inputs.forEach(el => {
+                                el.addEventListener('input', () => {
+                                        updateLabels(); // Update UI numbers instantly
+                                        clearTimeout(configDebounceTimeout);
+                                        configDebounceTimeout = setTimeout(() => {
+                                                updatePreview();
+                                        }, 300);
+                                });
+                        });
+
+                        iconInput.addEventListener('input', () => {
+                                clearTimeout(iconDebounceTimeout);
+                                iconDebounceTimeout = setTimeout(() => {
+                                        updatePreview();
+                                        renderIconGrid();
+                                }, 300);
+                        });
+
+                        // Icon library search listeners
+                        const iconSearchInput = document.getElementById('iconSearchInput');
+                        let searchDebounceTimeout;
+
+                        if (iconSearchInput) {
+                                // Dynamic instant filtering on typing
+                                iconSearchInput.addEventListener('input', () => {
+                                        clearTimeout(searchDebounceTimeout);
+                                        searchDebounceTimeout = setTimeout(() => {
+                                                const query = iconSearchInput.value;
+                                                renderIconGrid(query);
+                                        }, 300);
+                                });
+
+                                // Full glowing scanner visor animation on Enter key
+                                iconSearchInput.addEventListener('keydown', (e) => {
+                                        if (e.key === 'Enter') {
+                                                triggerGridScan();
+                                        }
+                                });
+                        }
+                }
+
+                let searchScanTimeout;
+                function triggerGridScan() {
+                        const gridWrapper = document.querySelector('.grid-wrapper');
+                        const searchInput = document.getElementById('iconSearchInput');
+                        if (!gridWrapper || !searchInput) return;
+
+                        const query = searchInput.value;
+
+                        // Reset animation
+                        gridWrapper.classList.remove('scanning');
+                        void gridWrapper.offsetWidth; // Force reflow
+
+                        // Trigger scanner line and glitch animations
+                        gridWrapper.classList.add('scanning');
+
+                        // Stagger render grid update halfway through the animation (at 400ms)
+                        setTimeout(() => {
+                                renderIconGrid(query);
+                        }, 400);
+
+                        // Clear scanner state class after animation finishes (at 1000ms)
+                        clearTimeout(searchScanTimeout);
+                        searchScanTimeout = setTimeout(() => {
+                                gridWrapper.classList.remove('scanning');
+                        }, 1000);
+                }
+
+                function toggleSearchBox() {
+                        const header = document.querySelector('.icon-library-header');
+                        const container = document.getElementById('searchContainer');
+                        const toggleIcon = document.getElementById('searchToggleIcon');
+                        const searchInput = document.getElementById('iconSearchInput');
+                        const searchBtn = document.getElementById('searchToggleBtn');
+
+                        if (!header || !container || !toggleIcon || !searchInput) return;
+
+                        const isActive = container.classList.contains('active');
+
+                        if (isActive) {
+                                // Collapse search
+                                container.classList.remove('active');
+                                header.classList.remove('search-active');
+                                toggleIcon.textContent = 'search';
+                                searchInput.value = '';
+                                renderIconGrid(); // Reset grid
+                                searchBtn.style.background = '';
+                                searchBtn.style.color = '';
+                        } else {
+                                // Expand search
+                                container.classList.add('active');
+                                header.classList.add('search-active');
+                                toggleIcon.textContent = 'close';
+                                searchInput.focus();
+                                searchBtn.style.background = 'var(--primary-light)';
+                                searchBtn.style.color = 'var(--primary)';
+                        }
+                }
+
+                function clearSearchInput(event) {
+                        if (event) event.stopPropagation();
+                        const searchInput = document.getElementById('iconSearchInput');
+                        if (searchInput) {
+                                searchInput.value = '';
+                                searchInput.focus();
+                                renderIconGrid();
+                        }
+                }
+
+                function updateLabels() {
+                        wghtValue.textContent = wghtInput.value;
+                        opszValue.textContent = opszInput.value;
+                }
+
+                function generateUrl(custom = {}) {
+                        const family = encodeURIComponent(familyInput.value.trim() || 'Luminous Symbols').replace(/%20/g, '+');
+                        const icon = encodeURIComponent(iconInput.value.trim() || 'favorite');
+                        const renderSize = renderSizeInput.value;
+
+                        const wght = custom.wght ?? wghtInput.value;
+                        const opsz = custom.opsz ?? opszInput.value;
+
+                        return `https://fonts.gstatic.com/render/v1/${family}/${renderSize}px/${icon}.svg?var=wght,opsz@${wght},${opsz}`;
+                        // return `https://fonts.gstatic.com/render/v1/${family}/${renderSize}px/${icon}.svg?var=FILL,wght,GRAD,opsz@${fill},${wght},0,${opsz}`;
+                }
+
+                function updatePreview() {
+                        updateLabels();
+
+                        const currentFamily = familyInput.value.trim();
+                        if (currentFamily !== lastRenderedFamily) {
+                                renderIconGrid();
+                                lastRenderedFamily = currentFamily;
+                        } else {
+                                updateGridActiveState();
+                        }
+
+                        const url = generateUrl();
+
+                        urlBox.textContent = url;
+
+                        // Handle loading/errors nicely
+                        previewImage.style.opacity = '0.5';
+
+                        previewImage.onload = () => {
+                                previewImage.style.opacity = '1';
+                        };
+
+                        previewImage.onerror = () => {
+                                showToast("Icon not found in this font family.", true);
+                                previewImage.style.opacity = '0.1';
+                        };
+
+                        previewImage.src = url;
+
+                        // Update local font preview
+                        const localFontPreview = document.getElementById('localFontPreview');
+                        if (localFontPreview) {
+                                const currentIcon = iconInput.value.trim().toLowerCase();
+                                localFontPreview.textContent = currentIcon;
+                                localFontPreview.style.fontWeight = wghtInput.value;
+                                localFontPreview.style.fontVariationSettings = `"wght" ${wghtInput.value}, "opsz" ${opszInput.value}`;
+                        }
+                }
+
+                function switchGuideTab(tabId) {
+                        document.querySelectorAll('.guide-content').forEach(el => {
+                                el.style.display = 'none';
+                        });
+                        const targetContent = document.getElementById(`guide-${tabId}`);
+                        if (targetContent) targetContent.style.display = 'block';
+
+                        document.querySelectorAll('.guide-tab').forEach(el => {
+                                el.classList.remove('active');
+                        });
+
+                        // Find clicked tab button
+                        if (window.event && window.event.currentTarget) {
+                                window.event.currentTarget.classList.add('active');
+                        } else {
+                                const btn = Array.from(document.querySelectorAll('.guide-tab')).find(b => b.getAttribute('onclick').includes(tabId));
+                                if (btn) btn.classList.add('active');
+                        }
+                }
+
+                async function copyCodeText(button) {
+                        const editor = button.closest('.code-editor');
+                        const code = editor.querySelector('code');
+                        const text = code.innerText;
+                        try {
+                                await navigator.clipboard.writeText(text);
+                                const originalText = button.innerHTML;
+                                button.innerHTML = `<span class="luminous-symbols btn-icon">check</span> Copied!`;
+                                button.style.borderColor = "#10B981";
+                                button.style.color = "#10B981";
+                                setTimeout(() => {
+                                        button.innerHTML = originalText;
+                                        button.style.borderColor = "";
+                                        button.style.color = "";
+                                }, 2000);
+                        } catch (err) {
+                                showToast("Failed to copy code.", true);
+                        }
+                }
+
+                function showToast(message, isError = false) {
+                        toast.textContent = message;
+                        toast.className = `status-toast show ${isError ? 'error' : ''}`;
+                        setTimeout(() => {
+                                toast.className = 'status-toast';
+                        }, 3000);
+                }
+
+                async function copyUrl() {
+                        const url = generateUrl();
+                        try {
+                                await navigator.clipboard.writeText(url);
+                                showToast("URL copied to clipboard!");
+                        } catch (err) {
+                                // Fallback for older browsers
+                                const tempInput = document.createElement("input");
+                                tempInput.value = url;
+                                document.body.appendChild(tempInput);
+                                tempInput.select();
+                                document.execCommand("copy");
+                                document.body.removeChild(tempInput);
+                                showToast("URL copied to clipboard!");
+                        }
+                }
+
+                function openNewTab() {
+                        window.open(generateUrl(), '_blank');
+                }
+
+                // Run on startup
+                init();
+        </script>
+</body>
+
+</html>
